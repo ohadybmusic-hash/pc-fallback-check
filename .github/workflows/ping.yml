@@ -8,4 +8,5 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS -H "Authorization: Bearer ${{ secrets.FALLBACK_SECRET }}" "${{ secrets.FALLBACK_URL }}/api/fallback/check" > /dev/null
+      - run: |
+          curl -fsS -H "Authorization: Bearer ${{ secrets.FALLBACK_SECRET }}" "${{ secrets.FALLBACK_URL }}/api/fallback/check" > /dev/null
