@@ -1,0 +1,11 @@
+# Every ~10 min: ask the cloud backup whether the PC went quiet (it switches the bots if so).
+# Secrets: FALLBACK_URL (https://<leadbot domain>), FALLBACK_SECRET (same as in Vercel + watchdog/fallback.env)
+name: pc-fallback-check
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -H "Authorization: Bearer ${{ secrets.FALLBACK_SECRET }}" "${{ secrets.FALLBACK_URL }}/api/fallback/check" > /dev/null
